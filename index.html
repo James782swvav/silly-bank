@@ -1,54 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Silly Bank</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Silly Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div id="app">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-container">
+                <div class="logo-large">
+                    <div class="logo-icon-large">SB</div>
+                    <h1>Silly Bank</h1>
+                    <p>Digital Banking Reimagined</p>
+                </div>
+                <div class="face-id-container" onclick="unlockApp()">
+                    <div class="face-id-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                    </div>
+                    <p>Tap to unlock</p>
+                </div>
+            </div>
+        </div>
 
-<div class="app">
+        <!-- Main App -->
+        <div id="main-app" class="screen">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-top">
+                    <div class="logo-small">
+                        <div class="logo-icon-small">SB</div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn" onclick="showNotification()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                            </svg>
+                        </button>
+                        <div class="profile-pic" onclick="showProfile()">BB</div>
+                    </div>
+                </div>
+            </header>
 
-  <header>
-    <div class="logo">
-      <div class="logo-icon">SB</div>
-      <div class="logo-text">Silly Bank</div>
+            <!-- Dashboard -->
+            <main class="dashboard">
+                <!-- Balance Card -->
+                <section class="balance-section">
+                    <div class="balance-label">Total Balance</div>
+                    <div class="balance-amount" id="total-balance">$5,700,369.00</div>
+                    <div class="balance-change positive">+2.4% today</div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="quick-actions">
+                    <button class="action-btn" onclick="openSend()">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </div>
+                        <span>Send</span>
+                    </button>
+                    <button class="action-btn" onclick="openDeposit()">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="19" x2="12" y2="5"/>
+                                <polyline points="5 12 12 5 19 12"/>
+                            </svg>
+                        </div>
+                        <span>Add</span>
+                    </button>
+                    <button class="action-btn" onclick="openInvest()">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                <polyline points="17 6 23 6 23 12"/>
+                            </svg>
+                        </div>
+                        <span>Invest</span>
+                    </button>
+                    <button class="action-btn" onclick="showMore()">
+                        <div class="action-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="1"/>
+                                <circle cx="19" cy="12" r="1"/>
+                                <circle cx="5" cy="12" r="1"/>
+                            </svg>
+                        </div>
+                        <span>More</span>
+                    </button>
+                </section>
+
+                <!-- Cards Section -->
+                <section class="cards-section">
+                    <div class="section-header">
+                        <h2>My Cards</h2>
+                        <button class="text-btn">See All</button>
+                    </div>
+                    <div class="card-carousel">
+                        <div class="bank-card premium">
+                            <div class="card-top">
+                                <div class="card-chip"></div>
+                                <div class="card-logo">SB</div>
+                            </div>
+                            <div class="card-number">•••• •••• •••• 8891</div>
+                            <div class="card-bottom">
+                                <div class="card-holder">BRIAN BUENO</div>
+                                <div class="card-expiry">09/28</div>
+                            </div>
+                            <div class="card-shine"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Transactions -->
+                <section class="transactions-section">
+                    <div class="section-header">
+                        <h2>Recent Activity</h2>
+                        <button class="text-btn" onclick="viewAllTransactions()">View All</button>
+                    </div>
+                    <div class="transactions-list" id="transactions-list">
+                        <div class="transaction-item" onclick="showTransactionDetail(this)">
+                            <div class="transaction-icon green">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                </svg>
+                            </div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">Stock Dividend</div>
+                                <div class="transaction-date">Today, 9:41 AM</div>
+                            </div>
+                            <div class="transaction-amount positive">+$320,000.00</div>
+                        </div>
+
+                        <div class="transaction-item" onclick="showTransactionDetail(this)">
+                            <div class="transaction-icon red">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/>
+                                </svg>
+                            </div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">Luxury Asset Purchase</div>
+                                <div class="transaction-date">Yesterday</div>
+                            </div>
+                            <div class="transaction-amount negative">-$800,000.00</div>
+                        </div>
+
+                        <div class="transaction-item" onclick="showTransactionDetail(this)">
+                            <div class="transaction-icon purple">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">Crypto Wallet Transfer</div>
+                                <div class="transaction-date">Feb 19</div>
+                            </div>
+                            <div class="transaction-amount positive">+$120,000.00</div>
+                        </div>
+
+                        <div class="transaction-item" onclick="showTransactionDetail(this)">
+                            <div class="transaction-icon blue">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                    <line x1="8" y1="21" x2="16" y2="21"/>
+                                    <line x1="12" y1="17" x2="12" y2="21"/>
+                                </svg>
+                            </div>
+                            <div class="transaction-info">
+                                <div class="transaction-title">Wire Transfer Received</div>
+                                <div class="transaction-date">Feb 18</div>
+                            </div>
+                            <div class="transaction-amount positive">+$5,000,000.00</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Founders Section -->
+                <section class="founders-section">
+                    <div class="section-header">
+                        <h2>Meet the Founders</h2>
+                    </div>
+                    <div class="founders-grid">
+                        <div class="founder-card" onclick="showFounderDetail('brian')">
+                            <div class="founder-avatar">BB</div>
+                            <div class="founder-info">
+                                <div class="founder-name">Brian Bueno</div>
+                                <div class="founder-role">CEO & Founder</div>
+                            </div>
+                        </div>
+                        <div class="founder-card" onclick="showFounderDetail('james')">
+                            <div class="founder-avatar ja">JA</div>
+                            <div class="founder-info">
+                                <div class="founder-name">James Anderson</div>
+                                <div class="founder-role">Co-Founder</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" onclick="switchTab('home')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span>Home</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('cards')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                        <line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                    <span>Cards</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('analytics')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    <span>Stats</span>
+                </button>
+                <button class="nav-item" onclick="switchTab('profile')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>Profile</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Modals -->
+        <div id="send-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Send Money</h3>
+                    <button class="close-btn" onclick="closeModal('send-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="amount-input-container">
+                        <span class="currency">$</span>
+                        <input type="number" id="send-amount" placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="recipient-input">
+                        <label>To</label>
+                        <input type="text" id="recipient" placeholder="Name, @username, or phone">
+                    </div>
+                    <div class="recent-recipients">
+                        <label>Recent</label>
+                        <div class="recipient-chips">
+                            <div class="recipient-chip" onclick="selectRecipient('James Anderson')">
+                                <div class="chip-avatar">JA</div>
+                                <span>James</span>
+                            </div>
+                            <div class="recipient-chip" onclick="selectRecipient('Mom')">
+                                <div class="chip-avatar">M</div>
+                                <span>Mom</span>
+                            </div>
+                            <div class="recipient-chip" onclick="selectRecipient('Crypto Wallet')">
+                                <div class="chip-avatar">C</div>
+                                <span>Crypto</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="action-button primary" onclick="confirmSend()">Send Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="deposit-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add Money</h3>
+                    <button class="close-btn" onclick="closeModal('deposit-modal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="deposit-options">
+                        <div class="deposit-option" onclick="selectDeposit('bank')">
+                            <div class="option-icon">🏦</div>
+                            <div class="option-info">
+                                <div class="option-title">Bank Transfer</div>
+                                <div class="option-subtitle">1-3 business days • Free</div>
+                            </div>
+                        </div>
+                        <div class="deposit-option" onclick="selectDeposit('card')">
+                            <div class="option-icon">💳</div>
+                            <div class="option-info">
+                                <div class="option-title">Debit Card</div>
+                                <div class="option-subtitle">Instant • 1.5% fee</div>
+                            </div>
+                        </div>
+                        <div class="deposit-option" onclick="selectDeposit('crypto')">
+                            <div class="option-icon">₿</div>
+                            <div class="option-info">
+                                <div class="option-title">Crypto Deposit</div>
+                                <div class="option-subtitle">BTC, ETH, SOL</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="notification" class="notification">
+            <div class="notification-content">
+                <div class="notification-icon">✓</div>
+                <div class="notification-text">Transaction successful!</div>
+            </div>
+        </div>
     </div>
-  </header>
 
-  <section class="balance-section">
-    <div class="label">Total Balance</div>
-    <div class="balance" id="balance">$5,700,000.00</div>
-  </section>
-
-  <section class="card">
-    <div class="card-name">Silly Bank Black</div>
-    <div class="card-number">**** **** **** 8891</div>
-  </section>
-
-  <section class="actions">
-    <button onclick="openDeposit()">Deposit</button>
-    <button onclick="openSend()">Send</button>
-    <button>Invest</button>
-  </section>
-
-  <section class="transactions">
-    <h3>Recent Activity</h3>
-    <div class="tx">Stock Profit <span class="green">+ $320,000</span></div>
-    <div class="tx">Luxury Asset Purchase <span class="red">- $800,000</span></div>
-    <div class="tx">Crypto Gain <span class="green">+ $120,000</span></div>
-  </section>
-
-  <section class="founder">
-    <h3>About the Founders</h3>
-    <p><strong>Brian Bueno</strong> — Visionary founder of Silly Bank.</p>
-    <p><strong>James Anderson</strong> — Co-Founder & Product Architect.</p>
-  </section>
-
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
