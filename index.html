@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silly Bank</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">SB</div>
+      <div class="logo-text">Silly Bank</div>
+    </div>
+  </header>
+
+  <section class="balance-section">
+    <div class="label">Total Balance</div>
+    <div class="balance" id="balance">$5,700,000.00</div>
+  </section>
+
+  <section class="card">
+    <div class="card-name">Silly Bank Black</div>
+    <div class="card-number">**** **** **** 8891</div>
+  </section>
+
+  <section class="actions">
+    <button onclick="openDeposit()">Deposit</button>
+    <button onclick="openSend()">Send</button>
+    <button>Invest</button>
+  </section>
+
+  <section class="transactions">
+    <h3>Recent Activity</h3>
+    <div class="tx">Stock Profit <span class="green">+ $320,000</span></div>
+    <div class="tx">Luxury Asset Purchase <span class="red">- $800,000</span></div>
+    <div class="tx">Crypto Gain <span class="green">+ $120,000</span></div>
+  </section>
+
+  <section class="founder">
+    <h3>About the Founders</h3>
+    <p><strong>Brian Bueno</strong> — Visionary founder of Silly Bank.</p>
+    <p><strong>James Anderson</strong> — Co-Founder & Product Architect.</p>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
